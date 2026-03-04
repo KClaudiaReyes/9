@@ -10,13 +10,26 @@ namespace _9
     {
         static void Main(string[] args)
         {
-            Dictionary < int, string> notas = new Dictionary<int, string> ();
+            Dictionary < string, int> notas = new Dictionary<string ,int> ();
 
-            notas.Add(62," Ana Martinez");
-            notas.Add(78,"Ricardo Fonseca");
-            notas.Add(89,"Alendro Lopez" );
-            notas.Add(57, "Marta Roca");
+            notas.Add("Ana Martinez",62);
+            notas.Add("Ricardo Fonseca",78);
+            notas.Add("Alendro Lopez" ,89);
+            notas.Add("Marta Roca",57);
 
+            Console.WriteLine(" ingrese el nombre del estudiante: ");
+            string BuscarNombre = Console.ReadLine();
+
+            if (notas.ContainsKey(BuscarNombre))
+            {
+                int nota = notas[BuscarNombre];
+                Console.WriteLine("la nota de " + BuscarNombre + " es " + nota);
+
+            }
+            else
+            {
+                Console.WriteLine(" el estudinte " + BuscarNombre + "  no existe");
+            }
 
         }
     }
